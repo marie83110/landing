@@ -1,0 +1,177 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Poppins:wght@700');
+
+/* Fontawesome */
+@import url('https://use.fontawesome.com/releases/v6.1.2/css/all.css');
+
+/* Utilities */
+body {
+  margin: 0;
+  font-family: Open Sans;
+}
+
+h1, h2, h3, h4 {
+  font-family: Poppins;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Custom design below! */
+/* ============================
+   Variables & base
+   ============================ */
+:root{
+  --ff-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --ff-title:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  --bg: #ffffff;
+  --text:#1c1c1c;
+  --muted:#626b77;
+
+  --primary:#0f7cff;
+  --primary-dark:#0a56b3;
+
+  --container-w: 1100px;
+  --radius: 16px;
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utils */
+.container{ max-width: var(--container-w); margin: 0 auto; padding: 0 24px; }
+.section{ padding: 80px 0; }
+a{ text-decoration: none; color: inherit; }
+
+/* ============================
+   HERO / BANNER
+   ============================ */
+.hero{
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 48px 24px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55)),
+    url("../images/background.png") center / cover no-repeat;
+}
+.hero__title{
+  font-family: var(--ff-title);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 12px 0;
+}
+.hero__title .accent{ color: #ffe27a; }
+.hero__subtitle{
+  margin: 0 auto 24px;
+  max-width: 70ch;
+  color: #e9eef7;
+}
+.hero__cta{ display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Buttons */
+.btn{
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .1s ease;
+}
+.btn-primary{ background: var(--primary); color:#fff; }
+.btn-primary:hover{ background: var(--primary-dark); transform: translateY(-1px); }
+.btn-ghost{ background: transparent; color:#fff; border-color: rgba(255,255,255,.7); }
+.btn-ghost:hover{ background: rgba(255,255,255,.12); }
+
+/* ============================
+   COMMENT ÇA MARCHE
+   ============================ */
+.section__title{
+  font-family: var(--ff-title);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 0 8px 0;
+}
+.section__subtitle{
+  text-align: center;
+  color: var(--muted);
+  margin: 0 auto 40px;
+  max-width: 70ch;
+}
+
+.steps{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.step-card{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  text-align: center;
+  padding: 24px;
+}
+.step-card__img{
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  display: block;
+}
+.step-card__title{
+  font-family: var(--ff-title);
+  font-size: 1.2rem;
+  margin: 0 0 6px 0;
+}
+.step-card__text{
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.footer{
+  background: #0e1116;
+  color: #cfd6e4;
+  padding: 28px 0;
+}
+.footer__grid{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer__nav a{
+  color: #cfd6e4;
+  margin-left: 16px;
+}
+.footer__nav a:hover{ text-decoration: underline; }
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 992px){
+  .steps{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px){
+  .hero{ min-height: 58vh; }
+  .steps{ grid-template-columns: 1fr; }
+  .footer__grid{ flex-direction: column; }
+}
+
